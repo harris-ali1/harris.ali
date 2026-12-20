@@ -1,16 +1,22 @@
-# React + Vite
+# harris.ali
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal portfolio. React + Vite, plain CSS, no UI libraries.
 
-Currently, two official plugins are available:
+Live: https://harris-ali1.github.io/harris.ali/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Running it
 
-## React Compiler
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # static site in dist/
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Layout
 
-## Expanding the ESLint configuration
+- `src/components/` has one component per page section (Hero, About, Work, etc.)
+- `src/components/Work.jsx` holds the project list, so adding a project means adding an entry to `PROJECTS`
+- `src/styles.css` holds all styles
+- `public/assets/` has images, the résumé, and project reports
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The contact form posts to Formspree.

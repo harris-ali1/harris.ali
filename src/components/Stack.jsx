@@ -1,25 +1,17 @@
 export default function Stack() {
   const cards = [
-    { n: "01", title: "Languages", items: ["Python", "JavaScript / TypeScript", "C++", "Go", "PHP", "SQL"] },
-    { n: "02", title: "Frontend", items: ["React", "Tailwind CSS", "HTML / CSS", "Responsive UI"] },
-    { n: "03", title: "Backend & Data", items: ["Node.js", "REST APIs", "PostgreSQL", "Vector Databases", "Golang services"] },
-    { n: "04", title: "AI / ML", items: ["LLM Integration", "NLP", "XGBoost / Boosting", "Regression", "Naive Bayes"] },
-  ];
-
-  const marquee = [
-    "Python", "React", "Go", "PostgreSQL", "TypeScript", "Tailwind",
-    "Node.js", "scikit-learn", "NumPy", "SciPy", "CasADi", "IPOPT", "NLTK",
-    "Pandas", "C++", "Git", "REST APIs", "Vector DBs", "XGBoost", "LLM APIs",
+    { n: "01", title: "Languages", items: ["Python", "JavaScript / TypeScript", "Java", "C++ / C#", "SQL", "PHP", "Go"] },
+    { n: "02", title: "Frontend", items: ["React", "Next.js", "Vue / Nuxt", "Tailwind CSS"] },
+    { n: "03", title: "Backend & Cloud", items: ["Node.js / Express", "REST APIs", "PostgreSQL / MySQL", "AWS / GCS", "Docker / Kubernetes"] },
+    { n: "04", title: "AI / ML", items: ["Gemini API", "RAG / ChromaDB", "Structured outputs", "scikit-learn / XGBoost", "DistilBERT"] },
   ];
 
   return (
     <section id="stack" className="stack">
       <div className="wrap">
         <div className="reveal" data-reveal>
-          <span className="eyebrow">02 — Stack</span>
-          <h2 className="section-title">
-            Tools I reach for <em>without thinking</em>.
-          </h2>
+          <span className="eyebrow">02</span>
+          <h2 className="section-title">Skills</h2>
         </div>
 
         <div className="stack-grid">
@@ -34,14 +26,6 @@ export default function Stack() {
               </ul>
             </div>
           ))}
-        </div>
-
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            {[...marquee, ...marquee].map((w, i) => (
-              <span key={i}>{w}<span className="sep">/</span></span>
-            ))}
-          </div>
         </div>
       </div>
     </section>

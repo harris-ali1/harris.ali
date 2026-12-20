@@ -1,18 +1,17 @@
 import { useEffect, useState, Fragment } from "react";
 import Icon from "./Icon.jsx";
-import { TiltCard } from "./Motion.jsx";
 
 const PROJECTS = [
   {
     title: "TaskIQ",
-    tag: "Full-Stack · AI · LLM",
-    shortDesc: "AI project manager that estimates priority, effort, and next steps.",
-    desc: "TaskIQ is a modern project management tool with an integrated large language model. It helps teams plan, prioritize, and summarize tasks — the LLM generates breakdowns, suggests deadlines, and answers questions about ongoing work inside a clean kanban-style interface. Designed around the idea that AI should earn its place in the workflow, not just decorate it.",
-    tech: ["React", "Node.js", "LLM API", "SQL", "Tailwind"],
-    thumbnail: "assets/taskiq-1.png",
-    screenshots: ["assets/taskiq-1.png", "assets/taskiq-2.png"],
+    tag: "AI · Automation · LLM",
+    shortDesc: "AI lead intake and reply automation for local businesses.",
+    desc: "An AI automation startup I founded. TaskIQ answers inbound leads for service businesses like med spas and home services in 1–3 minutes, where 24–48 hours is normal for the industry. Each message is scored 0–100, classified by intent and urgency, and given a drafted reply in the business's voice. Gemini 2.5 Flash returns structured JSON that streams into the UI as it's parsed, and a revenue-at-risk engine estimates what an ignored lead would cost using per-vertical ticket values and the model's confidence score. React frontend, Node.js REST API, PostgreSQL.",
+    tech: ["React", "Node.js", "PostgreSQL", "REST APIs", "Gemini API"],
+    thumbnail: "assets/taskiq-demo.png",
+    screenshots: ["assets/taskiq-landing.png", "assets/taskiq-demo.png"],
     featured: true,
-    github: "https://github.com/harris-ali1",
+    live: "https://taskiq.dev/",
   },
   {
     title: "Coogs Music",
@@ -22,27 +21,44 @@ const PROJECTS = [
     tech: ["Golang", "SQL", "HTML", "CSS"],
     thumbnail: "assets/coogs-music.png",
     screenshots: [],
-    github: "https://github.com/harris-ali1",
+    github: "https://github.com/harris-ali1/CoogMusic",
   },
   {
     title: "Opinion Spam Detection",
     tag: "Machine Learning · NLP",
-    shortDesc: "ML model that detects fake or spam product reviews.",
-    desc: "A machine learning project focused on identifying deceptive and spam reviews using natural language processing. Trained and evaluated multiple classifiers (Naive Bayes, SVM, and others) on labeled review datasets, achieving strong precision and recall scores for real-world applicability.",
-    tech: ["Python", "scikit-learn", "NLTK", "Pandas"],
+    shortDesc: "Compared 10 models for fake-review detection on Yelp data.",
+    desc: "Compared 10 models (Naive Bayes, SVM, Random Forest, XGBoost, DistilBERT) for detecting Yelp-filtered reviews on 1,000 Yelp reviews, testing word n-grams against engineered behavioral features like temporal bursts and rating deviation. The first Random Forest caught only 1 of 80 fake reviews (0.01 recall); switching to TF-IDF, balanced class weights, and macro-F1 GridSearchCV tuning raised that to 24 of 80. Unregularized XGBoost hit 99.5% training accuracy, a clear overfit, which L2 regularization and shallower trees exposed. With this little data, plain Naive Bayes on word n-grams had the best test accuracy (63.5%), ahead of DistilBERT.",
+    tech: ["Python", "scikit-learn", "XGBoost", "DistilBERT", "Pandas"],
     thumbnail: "assets/osd.png",
-    screenshots: [],
-    github: "https://github.com/harris-ali1",
+    shotsGrid: true,
+    shotsTitle: "Results",
+    screenshots: [
+      { src: "assets/osd-results-table.png", caption: "Test accuracy for all 10 models" },
+      { src: "assets/osd-cm-naive-bayes-rf.png", caption: "Naive Bayes vs. the original Random Forest, which caught 1 of 80 fake reviews" },
+      { src: "assets/osd-cm-tuned-rf.png", caption: "Random Forest after balanced class weights and tuning: 24 of 80 caught" },
+      { src: "assets/osd-cm-xgboost.png", caption: "XGBoost, unregularized vs. regularized" },
+      { src: "assets/osd-cm-distilbert.png", caption: "DistilBERT: 14 of 80 caught" },
+    ],
+    github: "https://github.com/harris-ali1/Opinion_Spam_Detection",
+    report: "assets/opinion-spam-detection-report.pdf",
   },
   {
     title: "Aircraft Trajectory Optimization",
     tag: "Numerical Methods · Optimization",
-    shortDesc: "Optimized aircraft climb trajectory using nonlinear methods.",
-    desc: "A numerical optimization project modeling and optimizing an aircraft climb trajectory. Compares single shooting vs. direct collocation to solve nonlinear aircraft dynamics — the goal: improving trajectory feasibility, convergence, and fuel efficiency.",
+    shortDesc: "Cut minimum fuel burn 2.6% with direct collocation.",
+    desc: "Minimum-fuel climb to 3,000 m for a nonlinear aircraft model (altitude, velocity, mass; thrust and flight path angle as controls), solved two ways. Single shooting with SciPy's root finder is limited to constant controls and burns 130.48 kg; with a bad initial guess (5,000 N, −15°) its Jacobian goes ill-conditioned and the solver fails outright. Trapezoidal direct collocation in CasADi, with exact derivatives passed to IPOPT, schedules thrust and flight path angle over time and burns 127.10 kg, a 2.6% improvement. A mesh refinement study over 20 to 150 nodes measured how fuel burn and compute time change with grid size.",
     tech: ["Python", "NumPy", "SciPy", "Matplotlib", "CasADi", "IPOPT"],
     thumbnail: "assets/ato.png",
-    screenshots: [],
-    github: "https://github.com/harris-ali1",
+    shotsGrid: true,
+    shotsTitle: "Results",
+    screenshots: [
+      { src: "assets/ato-climb-trajectory.png", caption: "Optimized climb: 0 to 3,000 m over 30 km in a fixed 240 s" },
+      { src: "assets/ato-velocity-thrust.png", caption: "Thrust ramps up gradually instead of running at maximum" },
+      { src: "assets/ato-gamma-mass.png", caption: "Flight path angle stays shallow through the main climb; mass drops from 8,000 kg" },
+      { src: "assets/ato-mesh-convergence.png", caption: "Mesh refinement: fuel burn and compute time for N = 20 to 150 nodes", wide: true },
+    ],
+    github: "https://github.com/harris-ali1/Aircraft_Trajectory_Optimization",
+    report: "assets/aircraft-trajectory-optimization-report.pdf",
   },
 ];
 
@@ -64,7 +80,7 @@ function ProjectModal({ project, onClose }) {
         <div className="modal-head">
           <div>
             <div className="proj-tag">{project.tag}</div>
-            <h3 style={{ margin: "6px 0 0", fontSize: 22, fontWeight: 500 }}>{project.title}</h3>
+            <h3 className="modal-title">{project.title}</h3>
           </div>
           <button className="modal-close" onClick={onClose} aria-label="Close">
             <Icon.Close />
@@ -74,14 +90,23 @@ function ProjectModal({ project, onClose }) {
           <p>{project.desc}</p>
 
           <h4>Tech</h4>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <div className="modal-tech">
             {project.tech.map((t) => (<span key={t} className="tech-chip">{t}</span>))}
           </div>
 
-          <h4>Screens</h4>
-          <div className="modal-shots">
+          <h4>{project.shotsTitle || "Screens"}</h4>
+          <div className={"modal-shots" + (project.shotsGrid ? " grid" : "")}>
             {project.screenshots.length > 0 ? (
-              project.screenshots.map((s, i) => (<img key={i} src={s} alt={`${project.title} ${i + 1}`} />))
+              project.screenshots.map((s, i) => {
+                const src = typeof s === "string" ? s : s.src;
+                const caption = typeof s === "string" ? null : s.caption;
+                return (
+                  <figure key={src} className={s.wide ? "wide" : undefined}>
+                    <img src={src} alt={caption || `${project.title} ${i + 1}`} loading="lazy" />
+                    {caption && <figcaption>{caption}</figcaption>}
+                  </figure>
+                );
+              })
             ) : (
               <Fragment>
                 <div className="placeholder-shot">screenshot · coming soon</div>
@@ -90,11 +115,22 @@ function ProjectModal({ project, onClose }) {
             )}
           </div>
 
-          {project.github && (
-            <div style={{ marginTop: 28 }}>
-              <a className="btn btn-primary" href={project.github} target="_blank" rel="noreferrer">
-                <Icon.Github /> View on GitHub
-              </a>
+          {(project.live || project.github || project.report) && (
+            <div className="modal-actions">
+              {project.live ? (
+                <a className="btn btn-primary" href={project.live} target="_blank" rel="noreferrer">
+                  Visit site <Icon.Arrow />
+                </a>
+              ) : project.github ? (
+                <a className="btn btn-primary" href={project.github} target="_blank" rel="noreferrer">
+                  <Icon.Github /> View on GitHub
+                </a>
+              ) : null}
+              {project.report && (
+                <a className="btn btn-ghost" href={project.report} download>
+                  <Icon.Download /> Download Report
+                </a>
+              )}
             </div>
           )}
         </div>
@@ -113,10 +149,8 @@ export default function Work() {
       <div className="wrap">
         <div className="work-head-row reveal" data-reveal>
           <div>
-            <span className="eyebrow">03 — Selected work</span>
-            <h2 className="section-title">
-              Things I&apos;ve <em>built</em>, not just listed.
-            </h2>
+            <span className="eyebrow">03</span>
+            <h2 className="section-title">Projects</h2>
           </div>
           <p>
             A mix of full-stack products, ML models, and numerical methods.
@@ -129,7 +163,6 @@ export default function Work() {
             className="featured reveal"
             data-reveal
             onClick={() => setSelected(featured)}
-            style={{ all: "unset", cursor: "pointer", display: "grid" }}
           >
             <div className="featured-tag">
               <Icon.Spark /> Featured project
@@ -145,7 +178,18 @@ export default function Work() {
                 {featured.tech.map((t) => (<span key={t} className="tech-chip">{t}</span>))}
               </div>
               <div className="row-links">
-                <span className="link-pill">Case study <Icon.Arrow /></span>
+                <span className="link-pill">Details <Icon.Arrow /></span>
+                {featured.live && (
+                  <a
+                    className="link-pill"
+                    href={featured.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    taskiq.dev <Icon.Arrow />
+                  </a>
+                )}
                 {featured.github && (
                   <a
                     className="link-pill"
@@ -164,17 +208,8 @@ export default function Work() {
 
         <div className="work-grid">
           {rest.map((p) => (
-            <TiltCard
-              key={p.title}
-              max={4}
-              className="proj reveal"
-              data-reveal
-            >
-              <button
-                className="proj-inner"
-                onClick={() => setSelected(p)}
-                style={{ all: "unset", display: "block", cursor: "pointer", width: "100%" }}
-              >
+            <div key={p.title} className="proj reveal" data-reveal>
+              <button className="proj-inner" onClick={() => setSelected(p)}>
                 <div className="proj-media">
                   <img src={p.thumbnail} alt={p.title} />
                 </div>
@@ -190,7 +225,7 @@ export default function Work() {
                   </div>
                 </div>
               </button>
-            </TiltCard>
+            </div>
           ))}
         </div>
       </div>

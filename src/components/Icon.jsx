@@ -1,4 +1,4 @@
-// Inline SVG icons — zero external deps
+// Inline SVG icons, no external deps
 const Icon = {
   Github: (props) => (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" {...props}>

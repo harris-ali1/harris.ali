@@ -11,16 +11,16 @@ export default function Contact() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     try {
-      await fetch("https://formspree.io/f/xbdbjove", {
+      const res = await fetch("https://formspree.io/f/xbdbjove", {
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
       });
+      if (!res.ok) throw new Error(`Formspree returned ${res.status}`);
       setStatus("Message sent. I'll get back to you soon.");
       form.reset();
     } catch (err) {
-      setStatus("Message sent. I'll get back to you soon.");
-      form.reset();
+      setStatus("Couldn't send. Please email me directly at harrisadnan12@gmail.com.");
     }
     setTimeout(() => setStatus(""), 5500);
   }
@@ -35,10 +35,8 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="wrap">
         <div className="reveal" data-reveal>
-          <span className="eyebrow">05 — Contact</span>
-          <h2 className="section-title">
-            Let&apos;s build something <em>worth shipping</em>.
-          </h2>
+          <span className="eyebrow">05</span>
+          <h2 className="section-title">Get in touch</h2>
         </div>
 
         <div className="contact-grid">
@@ -57,9 +55,7 @@ export default function Contact() {
             </div>
 
             <div>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--dim)", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
-                Find me
-              </div>
+              <div className="contact-label">Find me</div>
               <div className="socials">
                 <a className="social" href="https://github.com/harris-ali1" target="_blank" rel="noreferrer" aria-label="GitHub"><Icon.Github /></a>
                 <a className="social" href="https://www.linkedin.com/in/harris-ali1/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon.LinkedIn /></a>
@@ -67,8 +63,8 @@ export default function Contact() {
               </div>
             </div>
 
-            <div style={{ marginTop: "auto", borderTop: "1px solid var(--border)", paddingTop: 22 }}>
-              <a className="btn btn-ghost" href="assets/resume.pdf" download style={{ width: "100%", justifyContent: "center" }}>
+            <div className="contact-resume">
+              <a className="btn btn-ghost btn-block" href="assets/resume.pdf" download>
                 <Icon.Download /> Download résumé (PDF)
               </a>
             </div>
@@ -87,10 +83,10 @@ export default function Contact() {
             </div>
             <div>
               <label htmlFor="message">Message</label>
-              <textarea id="message" name="message" required className="textarea" placeholder="What are you building? What role? — anything that helps me reply well." />
+              <textarea id="message" name="message" required className="textarea" placeholder="What's the role or project?" />
             </div>
             <div className="form-foot">
-              {status ? <div className="form-msg">{status}</div> : <div style={{ fontSize: 12, color: "var(--dim)", fontFamily: "var(--font-mono)" }}>Replies usually within 24h</div>}
+              <div className={"form-msg" + (status.startsWith("Couldn't") ? " error" : "")}>{status}</div>
               <button className="btn btn-primary" type="submit">
                 <Icon.Send /> Send message
               </button>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import Metrics from "./components/Metrics.jsx";
@@ -8,22 +8,6 @@ import Work from "./components/Work.jsx";
 import Experience from "./components/Experience.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-
-function ScrollProgress() {
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      const p = max > 0 ? (window.scrollY / max) * 100 : 0;
-      setW(p);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return <div className="scroll-progress" style={{ width: w + "%" }} />;
-}
 
 function useReveal() {
   useEffect(() => {
@@ -48,7 +32,6 @@ export default function App() {
   useReveal();
   return (
     <>
-      <ScrollProgress />
       <Nav />
       <main>
         <Hero />

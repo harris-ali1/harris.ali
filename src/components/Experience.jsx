@@ -2,27 +2,28 @@ import Icon from "./Icon.jsx";
 
 export default function Experience() {
   const timeline = [
-    { date: "2025 — Present", title: "M.S. Computer Science", where: "University of Houston", now: true },
-    { date: "2024", title: "President, Coog Esports", where: "Largest esports org in Houston · Partners: Red Bull · Gen.G · TDECU · Monster" },
-    { date: "2022 — 2024", title: "B.S. Computer Science", where: "University of Houston" },
-    { date: "2020 — 2022", title: "A.S. Computer Science", where: "Houston Community College" },
+    { date: "Nov 2025 – Present", title: "Founder, TaskIQ", where: "AI lead automation for service businesses · taskiq.dev", now: true },
+    { date: "2025 – 2027", title: "M.S. Computer Science", where: "University of Houston", now: true },
+    { date: "Summer 2024", title: "Research Assistant, Summer Research Fellowship", where: "University of Houston · Dr. Weihang Zhu · $5,100 fellowship · RAG over 2,000+ offshore crane incident reports (PostgreSQL, ChromaDB, LLMs)" },
+    { date: "Jan – May 2024", title: "Coding Instructor", where: "Code Ninjas · Taught Python and JavaScript to 25+ students aged 8–16" },
+    { date: "2024", title: "President, Coog Esports", where: "Largest student org on campus (1,000+ members) · CougarCon, 2,100 attendees · Partners: Red Bull · Gen.G · TDECU · Monster" },
+    { date: "2022 – 2024", title: "B.S. Computer Science", where: "University of Houston" },
+    { date: "2020 – 2022", title: "A.S. Computer Science", where: "Houston Community College" },
   ];
 
   const now = [
-    { icon: <Icon.Cap />, lbl: "Director of Tutoring — CougarCS", det: "Leading tutoring initiatives for CS students at the University of Houston." },
-    { icon: <Icon.Brain />, lbl: "Building TaskIQ", det: "AI-powered project management with LLM-driven task breakdown and prioritization." },
+    { icon: <Icon.Cap />, lbl: "Director of Tutoring, CougarCS", det: "Leading tutoring initiatives for CS students at the University of Houston." },
+    { icon: <Icon.Brain />, lbl: "Building TaskIQ", det: "AI lead intake and reply automation for local businesses (taskiq.dev)." },
     { icon: <Icon.Code />, lbl: "Studying", det: "AI systems, optimization, and scalable backend architecture." },
-    { icon: <Icon.Bolt />, lbl: "Open to", det: "SWE / ML engineer roles. New grad / intern for Summer 2026." },
+    { icon: <Icon.Bolt />, lbl: "Open to", det: "SWE / ML engineer roles." },
   ];
 
   return (
     <section id="experience" className="exp">
       <div className="wrap">
         <div className="reveal" data-reveal>
-          <span className="eyebrow">04 — Experience</span>
-          <h2 className="section-title">
-            A path of <em>building</em> and <em>leading</em>.
-          </h2>
+          <span className="eyebrow">04</span>
+          <h2 className="section-title">Experience</h2>
         </div>
 
         <div className="exp-grid">

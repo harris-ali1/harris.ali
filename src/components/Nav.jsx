@@ -14,8 +14,8 @@ export default function Nav() {
 
   const links = [
     { label: "About", href: "#about", num: "01" },
-    { label: "Stack", href: "#stack", num: "02" },
-    { label: "Work", href: "#work", num: "03" },
+    { label: "Skills", href: "#stack", num: "02" },
+    { label: "Projects", href: "#work", num: "03" },
     { label: "Experience", href: "#experience", num: "04" },
     { label: "Contact", href: "#contact", num: "05" },
   ];
@@ -57,7 +57,7 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} style={{ color: "var(--accent)" }}>
+            <a href="#contact" onClick={() => setOpen(false)} className="sheet-cta">
               Available for hire →
             </a>
           </div>

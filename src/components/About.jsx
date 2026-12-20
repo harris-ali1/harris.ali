@@ -5,10 +5,8 @@ export default function About() {
     <section id="about" className="about">
       <div className="wrap">
         <div className="reveal" data-reveal>
-          <span className="eyebrow">01 — About</span>
-          <h2 className="section-title">
-            CS student by day, <em>builder</em> by every other hour.
-          </h2>
+          <span className="eyebrow">01</span>
+          <h2 className="section-title">About</h2>
         </div>
 
         <div className="about-grid">
@@ -24,29 +22,24 @@ export default function About() {
           <div className="about-copy reveal" data-reveal>
             <p>
               I&apos;m a <strong>Computer Science master&apos;s student</strong> at the
-              University of Houston and a software engineer focused on practical,{" "}
-              <strong>AI-powered applications</strong>. I enjoy building tools that make
-              workflows smarter, faster, and easier — full-stack, ML, cloud, or mobile.
+              University of Houston. Most of what I build is full-stack with an AI piece
+              in it. During a summer research fellowship I built a <strong>RAG system</strong>{" "}
+              over 2,000+ offshore crane incident reports, and since then I&apos;ve worked on
+              ML models, numerical optimization, and my own product.
             </p>
             <p>
-              I&apos;m currently working on <strong>TaskIQ</strong>, an AI-powered project
-              manager that estimates task priority, difficulty, completion time, and the
-              concrete next steps to take. It&apos;s how I think about software:{" "}
-              <strong>AI that earns its place in the workflow.</strong>
+              I&apos;m currently working on <strong>TaskIQ</strong>, which helps local
+              businesses answer customer messages faster. It scores each incoming lead,
+              figures out what the customer wants and how urgent it is, and drafts a reply
+              the team can send.
             </p>
             <p>
-              Outside of code, I lead. I currently serve as{" "}
-              <strong>Director of Tutoring at CougarCS</strong>, supporting student learning
-              across the CS program. Previously, in 2024, I was{" "}
-              <strong>President of Coog Esports</strong>, where I grew a major student org
-              through sponsorships and campus events with <strong>Red Bull, Gen.G, TDECU,
-              and Monster</strong>.
+              I&apos;m also <strong>Director of Tutoring at CougarCS</strong>, where I
+              coordinate the tutors and workshops for core CS courses. In 2024 I was{" "}
+              <strong>President of Coog Esports</strong>, the largest student org on campus
+              with 1,000+ members. We ran CougarCon for 2,100 attendees and brought in
+              sponsors like <strong>Red Bull, Gen.G, TDECU, and Monster</strong>.
             </p>
-
-            <div className="about-quote">
-              I care about software that is genuinely useful — not impressive on a slide,
-              but felt by the person using it.
-            </div>
           </div>
         </div>
       </div>
