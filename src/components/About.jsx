@@ -5,7 +5,6 @@ export default function About() {
     <section id="about" className="about">
       <div className="wrap">
         <div className="reveal" data-reveal>
-          <span className="eyebrow">01</span>
           <h2 className="section-title">About</h2>
         </div>
 

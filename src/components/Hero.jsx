@@ -9,7 +9,6 @@ export default function Hero() {
         <div className="hero-inner">
           <div>
             <div className="hero-status">
-              <span className="dot" />
               <span>Open to SWE / ML roles</span>
             </div>
 

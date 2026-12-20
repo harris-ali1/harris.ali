@@ -149,7 +149,6 @@ export default function Work() {
       <div className="wrap">
         <div className="work-head-row reveal" data-reveal>
           <div>
-            <span className="eyebrow">03</span>
             <h2 className="section-title">Projects</h2>
           </div>
           <p>

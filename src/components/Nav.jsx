@@ -13,11 +13,11 @@ export default function Nav() {
   }, []);
 
   const links = [
-    { label: "About", href: "#about", num: "01" },
-    { label: "Skills", href: "#stack", num: "02" },
-    { label: "Projects", href: "#work", num: "03" },
-    { label: "Experience", href: "#experience", num: "04" },
-    { label: "Contact", href: "#contact", num: "05" },
+    { label: "About", href: "#about" },
+    { label: "Skills", href: "#stack" },
+    { label: "Projects", href: "#work" },
+    { label: "Experience", href: "#experience" },
+    { label: "Contact", href: "#contact" },
   ];
 
   return (
@@ -31,15 +31,10 @@ export default function Nav() {
           <nav className="nav-links">
             {links.map((l) => (
               <a key={l.href} href={l.href}>
-                <span className="num">{l.num}</span>
                 {l.label}
               </a>
             ))}
           </nav>
-          <a href="#contact" className="nav-cta">
-            <span className="dot" />
-            Available for hire
-          </a>
           <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Open menu">
             <Icon.Menu />
           </button>
@@ -57,9 +52,6 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="sheet-cta">
-              Available for hire →
-            </a>
           </div>
         </div>
       )}

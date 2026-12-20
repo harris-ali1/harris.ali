@@ -35,7 +35,6 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="wrap">
         <div className="reveal" data-reveal>
-          <span className="eyebrow">05</span>
           <h2 className="section-title">Get in touch</h2>
         </div>
 

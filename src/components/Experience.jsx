@@ -22,7 +22,6 @@ export default function Experience() {
     <section id="experience" className="exp">
       <div className="wrap">
         <div className="reveal" data-reveal>
-          <span className="eyebrow">04</span>
           <h2 className="section-title">Experience</h2>
         </div>
 
