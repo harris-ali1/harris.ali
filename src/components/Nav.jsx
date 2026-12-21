@@ -34,26 +34,28 @@ export default function Nav({ sections }) {
 
   return (
     <header className="topbar">
-      <a className="topbar-prompt" href="#home">
-        <span aria-hidden="true">&gt;_ </span>[harris@uh] ~
-      </a>
-      <nav className="topbar-tabs" aria-label="Sections">
-        {sections.map((s, i) => {
-          const on = s.id === active;
-          return (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className={"tab" + (on ? " is-active" : "")}
-              aria-current={on ? "location" : undefined}
-            >
-              {i + 1}:{s.label}
-              <span className="tab-flag" aria-hidden="true">{on ? "*" : " "}</span>
-            </a>
-          );
-        })}
-      </nav>
-      <span className="topbar-right">// code. learn. repeat.</span>
+      <div className="wrap topbar-inner">
+        <a className="topbar-prompt" href="#home">
+          <span aria-hidden="true">&gt;_ </span>[harris@uh] ~
+        </a>
+        <nav className="topbar-tabs" aria-label="Sections">
+          {sections.map((s, i) => {
+            const on = s.id === active;
+            return (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className={"tab" + (on ? " is-active" : "")}
+                aria-current={on ? "location" : undefined}
+              >
+                {i + 1}:{s.label}
+                <span className="tab-flag" aria-hidden="true">{on ? "*" : " "}</span>
+              </a>
+            );
+          })}
+        </nav>
+        <span className="topbar-right">// code. learn. repeat.</span>
+      </div>
     </header>
   );
 }
