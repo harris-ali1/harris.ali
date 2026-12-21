@@ -1,44 +1,25 @@
-import { useEffect } from "react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
-import Metrics from "./components/Metrics.jsx";
-import About from "./components/About.jsx";
-import Stack from "./components/Stack.jsx";
-import Work from "./components/Work.jsx";
+import Projects from "./components/Projects.jsx";
 import Experience from "./components/Experience.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll("[data-reveal]");
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
+export const SECTIONS = [
+  { id: "home", label: "home" },
+  { id: "projects", label: "projects" },
+  { id: "experience", label: "experience" },
+  { id: "contact", label: "contact" },
+];
 
 export default function App() {
-  useReveal();
   return (
     <>
-      <Nav />
+      <a className="skip-link" href="#projects">Skip to projects</a>
+      <Nav sections={SECTIONS} />
       <main>
         <Hero />
-        <Metrics />
-        <About />
-        <Stack />
-        <Work />
+        <Projects />
         <Experience />
         <Contact />
       </main>

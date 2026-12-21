@@ -1,13 +1,14 @@
+import { LINKS } from "../data.js";
+
 export default function Footer() {
   return (
-    <footer className="foot">
-      <div className="foot-row">
-        <div className="mono">© {new Date().getFullYear()} Harris Ali · Houston, TX</div>
-        <div className="mono">
-          Designed &amp; built with React + Vite ·{" "}
-          <a className="mono" href="https://github.com/harris-ali1" target="_blank" rel="noreferrer">source</a>
-        </div>
-      </div>
+    <footer className="footbar">
+      <span>© 2026 Harris Ali</span>
+      <span>
+        houston, tx ·{" "}
+        <a href={LINKS.github} target="_blank" rel="noreferrer">github</a> ·{" "}
+        <a href={LINKS.linkedin} target="_blank" rel="noreferrer">linkedin</a>
+      </span>
     </footer>
   );
 }

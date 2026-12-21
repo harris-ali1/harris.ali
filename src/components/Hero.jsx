@@ -1,61 +1,65 @@
-import Icon from "./Icon.jsx";
-import NeuralBackground from "./NeuralBackground.jsx";
+import { SectionLabel } from "./ui.jsx";
+import { SHOW_TAGLINE, LINKS } from "../data.js";
+import { GithubIcon, LinkedinIcon, ResumeIcon } from "./icons.jsx";
 
 export default function Hero() {
   return (
-    <section id="top" className="hero">
-      <NeuralBackground />
-      <div className="wrap">
-        <div className="hero-inner">
-          <div>
-            <div className="hero-status">
-              <span>Open to SWE / ML roles</span>
-            </div>
-
-            <h1>
-              Hi, I&apos;m <span className="name">Harris</span>
-              <span className="sub">
-                <span className="muted">I&apos;m an </span>
-                MS Computer Science student.
-              </span>
-            </h1>
-
-            <p className="hero-desc">
-              Studying at the <strong>University of Houston</strong> and building full-stack
-              and <strong>AI-powered</strong> products. Currently working on{" "}
-              <strong>TaskIQ</strong>, an AI tool that scores incoming customer leads and drafts
-              replies for local businesses.
-            </p>
-
-            <div className="hero-cta-row">
-              <a href="#work" className="btn btn-primary">
-                <Icon.Bolt /> View my work
-              </a>
-              <a href="assets/resume.pdf" download className="btn btn-ghost">
-                <Icon.Download /> Download résumé
-              </a>
-            </div>
+    <section id="home" className="section hero" aria-labelledby="hero-name">
+      <div className="wrap grid12">
+        <div className="hero-text">
+          <SectionLabel>Software Engineer / MS in CS @ UH</SectionLabel>
+          <h1 id="hero-name" className="hero-name">
+            <span>Harris</span>
+            <span>Adnan</span>
+          </h1>
+          <p className="hero-lede">
+            Hey, I&apos;m Harris, a Computer Science graduate student with a curiosity for
+            technology and a passion for building things.
+          </p>
+          <div className="btn-row">
+            <a href="#projects" className="btn btn-primary">&gt; View my work</a>
+            <ul className="icon-links" aria-label="Profiles and résumé">
+              <li>
+                <a className="icon-link" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+                  <GithubIcon />
+                </a>
+              </li>
+              <li>
+                <a className="icon-link" href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+                  <LinkedinIcon />
+                </a>
+              </li>
+              <li>
+                {/* No download attribute: the PDF opens in the browser's viewer in a new tab. */}
+                <a className="icon-link" href={LINKS.resume} target="_blank" rel="noreferrer" aria-label="Résumé, PDF (opens in a new tab)" title="Résumé (PDF)">
+                  <ResumeIcon />
+                </a>
+              </li>
+            </ul>
           </div>
-
-          <div className="hero-card" aria-hidden="true">
-            <div className="hero-card-head">
-              <div className="lights"><span /><span /><span /></div>
-              <span className="filename">~/harris/about.ts</span>
-            </div>
-            <pre>
-              <span className="k">const</span> <span className="p">harris</span> = {"{"}{"\n"}
-              {"  "}<span className="k">role</span>: <span className="s">"Software Engineer"</span>,{"\n"}
-              {"  "}<span className="k">based</span>: <span className="s">"Houston, TX"</span>,{"\n"}
-              {"  "}<span className="k">degree</span>: <span className="s">"MS Computer Science"</span>,{"\n"}
-              {"  "}<span className="k">stack</span>: [<span className="s">"React"</span>, <span className="s">"Python"</span>, <span className="s">"Go"</span>],{"\n"}
-              {"  "}<span className="k">focus</span>: [<span className="s">"AI/ML"</span>, <span className="s">"Full-Stack"</span>],{"\n"}
-              {"  "}<span className="k">projects</span>: <span className="n">8</span>,{"\n"}
-              {"  "}<span className="c">{"// building TaskIQ: AI lead automation"}</span>{"\n"}
-              {"  "}<span className="k">status</span>: <span className="s">"open to opportunities"</span>,{"\n"}
-              {"}"};
-            </pre>
-          </div>
+          {SHOW_TAGLINE && (
+            <p className="hero-tagline">// powered by linux. caffeine. questionable decisions.</p>
+          )}
         </div>
+
+        <figure className="hero-photo">
+          <div className="chamfer frame-outer">
+            <div className="chamfer frame-gap">
+              <div className="chamfer frame-inner">
+                <div className="chamfer frame-photo">
+                  <img
+                    src="assets/portrait.jpg"
+                    alt="Harris Ali in graduation gown, leaning on the cougar statue at the University of Houston"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption className="hero-photo-cap">
+            <span>University of Houston</span>
+            <span>Houston, TX</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -1,96 +1,99 @@
 import { useState } from "react";
-import Icon from "./Icon.jsx";
+import { SectionLabel, Brackets } from "./ui.jsx";
+import { LINKS } from "../data.js";
+
+const ROWS = [
+  { label: "email", value: LINKS.email, href: `mailto:${LINKS.email}` },
+  { label: "github", value: "github.com/harris-ali1", href: LINKS.github, ext: true },
+  { label: "linkedin", value: "linkedin.com/in/harris-ali1", href: LINKS.linkedin, ext: true },
+];
 
 export default function Contact() {
   const [status, setStatus] = useState("");
-  const [copied, setCopied] = useState(false);
 
   async function onSubmit(e) {
     e.preventDefault();
     setStatus("Sending…");
     const form = e.currentTarget;
-    const formData = new FormData(form);
     try {
       const res = await fetch("https://formspree.io/f/xbdbjove", {
         method: "POST",
-        body: formData,
+        body: new FormData(form),
         headers: { Accept: "application/json" },
       });
       if (!res.ok) throw new Error(`Formspree returned ${res.status}`);
       setStatus("Message sent. I'll get back to you soon.");
       form.reset();
-    } catch (err) {
-      setStatus("Couldn't send. Please email me directly at harrisadnan12@gmail.com.");
+    } catch {
+      setStatus(`Couldn't send. Please email me directly at ${LINKS.email}.`);
     }
     setTimeout(() => setStatus(""), 5500);
   }
 
-  function copy() {
-    navigator.clipboard?.writeText("harrisadnan12@gmail.com");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
-  }
-
   return (
-    <section id="contact" className="contact">
-      <div className="wrap">
-        <div className="reveal" data-reveal>
-          <h2 className="section-title">Get in touch</h2>
-        </div>
+    <section id="contact" className="section" aria-labelledby="contact-title">
+      <div className="wrap grid12">
+        <div className="contact-side">
+          <SectionLabel>Get in touch</SectionLabel>
+          <h2 id="contact-title" className="section-title">Contact</h2>
+          <p className="section-intro">
+            Let&apos;s connect, whether it&apos;s a role, a project, or just to talk tech.
+          </p>
 
-        <div className="contact-grid">
-          <div className="contact-card reveal" data-reveal>
-            <div>
-              <div className="email-row">
-                <div className="ic"><Icon.Mail /></div>
-                <div>
-                  <div className="lbl">email</div>
-                  <div className="val">harrisadnan12@gmail.com</div>
-                </div>
-                <button className={"copy-btn " + (copied ? "copied" : "")} onClick={copy} aria-label="Copy email">
-                  {copied ? <Icon.Check /> : <Icon.Copy />}
-                </button>
-              </div>
-            </div>
+          <ul className="link-rows">
+            {ROWS.map((r) => (
+              <li key={r.label}>
+                <a
+                  className="link-row"
+                  href={r.href}
+                  {...(r.ext ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  <span className="link-label">{r.label}</span>
+                  <span className="link-value">{r.value}</span>
+                  <span className="link-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
-            <div>
-              <div className="contact-label">Find me</div>
-              <div className="socials">
-                <a className="social" href="https://github.com/harris-ali1" target="_blank" rel="noreferrer" aria-label="GitHub"><Icon.Github /></a>
-                <a className="social" href="https://www.linkedin.com/in/harris-ali1/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon.LinkedIn /></a>
-                <a className="social" href="https://www.instagram.com/harris.ali1/" target="_blank" rel="noreferrer" aria-label="Instagram"><Icon.Instagram /></a>
-              </div>
-            </div>
-
-            <div className="contact-resume">
-              <a className="btn btn-ghost btn-block" href="assets/resume.pdf" download>
-                <Icon.Download /> Download résumé (PDF)
-              </a>
-            </div>
-          </div>
-
-          <form className="form reveal" data-reveal onSubmit={onSubmit}>
+          <form className="form" onSubmit={onSubmit}>
             <div className="form-row">
-              <div>
-                <label htmlFor="name">Name</label>
-                <input id="name" name="name" required className="input" placeholder="Your name" />
+              <div className="field">
+                <label htmlFor="name">name</label>
+                <input id="name" name="name" required autoComplete="name" placeholder="Your name" />
               </div>
-              <div>
-                <label htmlFor="email">Email</label>
-                <input id="email" type="email" name="email" required className="input" placeholder="you@company.com" />
+              <div className="field">
+                <label htmlFor="email">email</label>
+                <input id="email" type="email" name="email" required autoComplete="email" placeholder="you@company.com" />
               </div>
             </div>
-            <div>
-              <label htmlFor="message">Message</label>
-              <textarea id="message" name="message" required className="textarea" placeholder="What's the role or project?" />
+            <div className="field">
+              <label htmlFor="message">message</label>
+              <textarea id="message" name="message" required rows={5} placeholder="What's the role or project?" />
             </div>
             <div className="form-foot">
-              <div className={"form-msg" + (status.startsWith("Couldn't") ? " error" : "")}>{status}</div>
-              <button className="btn btn-primary" type="submit">
-                <Icon.Send /> Send message
-              </button>
+              <p className={"form-msg" + (status.startsWith("Couldn't") ? " is-error" : "")} role="status">
+                {status}
+              </p>
+              <button className="btn btn-primary" type="submit">&gt; Send message</button>
             </div>
           </form>
+        </div>
+
+        <div className="contact-term-col">
+          <div className="panel framed term">
+            <Brackets />
+            <div className="term-lines">
+              <p className="term-cmd">$ status --harris</p>
+              <p><span className="caret">&gt;</span> open to SWE / ML roles</p>
+              <p><span className="caret">&gt;</span> based in houston, tx</p>
+              <p><span className="caret">&gt;</span> building taskiq.dev</p>
+              <p className="term-cmd">
+                $ <span className="term-cursor" aria-hidden="true" />
+              </p>
+            </div>
+            <p className="term-thanks">Commit Pending</p>
+          </div>
         </div>
       </div>
     </section>
