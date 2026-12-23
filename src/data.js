@@ -38,6 +38,20 @@ export const PROJECTS = [
     live: "https://taskiq.dev/",
   },
   {
+    title: "UH Receptionist Robot",
+    tags: ["AI / LLM", "Python", "RAG", "ChromaDB", "Llama 3.1", "HRI"],
+    desc: "An LLM receptionist robot that answers questions about the University of Houston and tells you how sure it is, built with Ilan Lipsky for a Human-Robot Interaction course. Questions go through dense retrieval (BGE embeddings in ChromaDB, with a BM25 baseline) over a knowledge base of public UH pages, and Llama-3.1-8B answers from the top 5 passages. To measure confidence, the robot samples 10 answers, groups them by meaning with an NLI model, and turns the agreement into a calibrated probability with isotonic regression. It then answers plainly, says \"I believe…\", or says \"I'm not sure, but…\". The LLM's own stated confidence couldn't tell right answers from wrong ones (AUROC 0.50); the calibrated score could (0.94). In 45 simulated user sessions, showing calibrated confidence cut how often users followed a wrong answer from 73% to 27%.",
+    features: [
+      "Dense retrieval with a BM25 baseline",
+      "Self-consistency with NLI grouping",
+      "Isotonic calibration (ECE, Brier, AUROC)",
+      "Three ways of stating confidence",
+    ],
+    result: "Calibrated confidence cut users following wrong answers from 73% to 27%.",
+    images: [{ src: "assets/uhr-results.png", caption: "Calibrated confidence vs. the LLM's own: over-reliance and AUROC" }],
+    github: "https://github.com/harris-ali1/uh_receptionist",
+  },
+  {
     title: "Opinion Spam Detection",
     tags: ["ML / NLP", "Python", "scikit-learn", "XGBoost"],
     desc: "Compared 10 models (Naive Bayes, SVM, Random Forest, XGBoost, DistilBERT) for detecting Yelp-filtered reviews on 1,000 Yelp reviews, testing word n-grams against engineered behavioral features like temporal bursts and rating deviation. The first Random Forest caught only 1 of 80 fake reviews (0.01 recall); switching to TF-IDF, balanced class weights, and macro-F1 GridSearchCV tuning raised that to 24 of 80. Unregularized XGBoost hit 99.5% training accuracy, a clear overfit, which L2 regularization and shallower trees exposed. With this little data, plain Naive Bayes on word n-grams had the best test accuracy (63.5%), ahead of DistilBERT.",

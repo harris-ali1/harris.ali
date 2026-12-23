@@ -1,6 +1,7 @@
 export function SectionLabel({ children }) {
   return (
     <p className="section-label">
+      <span className="wisp" aria-hidden="true" />
       <span className="section-label-line" aria-hidden="true" />
       {children}
     </p>

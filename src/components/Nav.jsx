@@ -1,8 +1,29 @@
 import { useEffect, useState } from "react";
+import { getTheme, onThemeChange, setTheme } from "../theme.js";
+import { onIntroDone } from "../intro.js";
 
 // tmux-style status bar with scroll-spy.
 export default function Nav({ sections }) {
   const [active, setActive] = useState(sections[0].id);
+  const [theme, setThemeState] = useState(getTheme);
+  useEffect(() => onThemeChange(setThemeState), []);
+  const reign = theme === "reign";
+
+  // One red glitch-flicker on the toggle once the name has landed.
+  const [flicker, setFlicker] = useState(false);
+  useEffect(() => {
+    let t1 = 0;
+    let t2 = 0;
+    const off = onIntroDone(() => {
+      t1 = window.setTimeout(() => setFlicker(true), 700);
+      t2 = window.setTimeout(() => setFlicker(false), 700 + 1400);
+    });
+    return () => {
+      off();
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -54,6 +75,16 @@ export default function Nav({ sections }) {
             );
           })}
         </nav>
+        <button
+          type="button"
+          className={"theme-toggle" + (reign ? " is-on" : "") + (flicker ? " is-flicker" : "")}
+          aria-pressed={reign}
+          title={reign ? "Back to the mist" : "Switch to the Revenant Reign theme"}
+          onClick={() => setTheme(reign ? "mist" : "reign")}
+        >
+          <span className="tt-dot" aria-hidden="true" />
+          <span aria-hidden="true">[{reign ? "x" : " "}]</span> revenant reign
+        </button>
         <span className="topbar-right">// code. learn. repeat.</span>
       </div>
     </header>

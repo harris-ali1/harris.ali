@@ -1,5 +1,5 @@
 /* ================================================================
-   Harris Ali · portfolio
+   Harris Adnan · portfolio
    Editorial / technical, light dark-fantasy edge.
    Square corners, 1px borders, no shadows, gradients or glows.
    ================================================================ */
@@ -30,6 +30,10 @@
   /* accents */
   --accent: #5ef2c6; /* the only accent, used sparingly */
   --gold: #b59a5e; /* ornament only */
+  --gold-bright: #d9c28a; /* hero subtitle over the mist */
+  --accent-rgb: 94, 242, 198;
+  --wisp: #2bc497;
+  --bg-rgb: 7, 16, 12;
 
   /* type */
   --font-display: "Cinzel", "Times New Roman", serif;
@@ -298,6 +302,11 @@ main > .section:last-child {
   display: flex;
   align-items: stretch;
   height: 100%;
+  /* full-width bar: the left stays aligned with the page content,
+     the tagline sits at the screen edge */
+  max-width: none;
+  padding-left: max(var(--pad-x), calc((100% - 1680px) / 2 + var(--pad-x)));
+  padding-right: 20px;
 }
 .topbar-prompt {
   flex: none;
@@ -336,34 +345,102 @@ main > .section:last-child {
   outline-offset: -2px;
 }
 .topbar-right {
-  margin-left: auto;
-  padding-left: 18px;
+  margin-left: 24px;
   color: var(--muted);
+}
+
+/* Revenant Reign toggle: the one red thing on the green page */
+.theme-toggle {
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  margin: 0 auto; /* centered in the gap between the tabs and the tagline */
+  padding: 0 10px;
+  border: 1px solid rgba(255, 46, 77, 0.55);
+  background: rgba(255, 46, 77, 0.06);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  color: #ff2e4d;
+  white-space: pre;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.theme-toggle:hover {
+  border-color: #ff2e4d;
+  background: rgba(255, 46, 77, 0.14);
+}
+.theme-toggle.is-on {
+  border-color: var(--accent);
+  background: var(--phthalo);
+  color: var(--accent);
+}
+.theme-toggle:focus-visible {
+  outline-offset: 2px;
+}
+.tt-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: #ff2e4d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle:not(.is-on) .tt-dot {
+    animation: tt-pulse 2.8s ease-in-out infinite;
+  }
+  .theme-toggle:not(.is-on) {
+    animation: tt-glow 2.8s ease-in-out infinite;
+  }
+  .theme-toggle.is-flicker {
+    animation: tt-flicker 1.4s steps(1, end) both;
+  }
+}
+@keyframes tt-pulse {
+  0%, 100% { opacity: 0.35; box-shadow: 0 0 0 rgba(255, 46, 77, 0); }
+  50% { opacity: 1; box-shadow: 0 0 8px rgba(255, 46, 77, 0.9); }
+}
+@keyframes tt-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 46, 77, 0); }
+  50% { box-shadow: 0 0 12px rgba(255, 46, 77, 0.28); }
+}
+@keyframes tt-flicker {
+  0% { background: rgba(255, 46, 77, 0.5); color: #fff; box-shadow: 0 0 18px rgba(255, 46, 77, 0.8); }
+  6% { background: transparent; color: #ff2e4d; box-shadow: none; }
+  12% { background: rgba(255, 46, 77, 0.6); color: #fff; box-shadow: 0 0 22px rgba(255, 46, 77, 0.9); }
+  16% { background: transparent; color: #ff2e4d; box-shadow: none; }
+  30% { background: rgba(255, 46, 77, 0.35); color: #fff; box-shadow: 0 0 14px rgba(255, 46, 77, 0.6); }
+  36% { background: rgba(255, 46, 77, 0.06); color: #ff2e4d; box-shadow: none; }
 }
 
 /* ---------- 2. hero ---------- */
 
-.hero {
-  padding-top: 88px;
+.about .grid12 {
+  align-items: center;
 }
-.hero .grid12 {
-  align-items: start;
-}
-.hero-text {
+.about-text {
   grid-column: 1 / 8;
 }
-.hero-name {
-  margin: 28px 0 36px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(64px, 9.5vw, 180px);
-  line-height: 0.92;
-  color: var(--text-strong);
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
 }
-.hero-name span {
-  display: block;
+.about-body p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-3);
 }
-.hero-lede {
+.about-body .about-lede {
+  max-width: none;
+  margin-bottom: 0;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.about-lede {
   max-width: 560px;
   margin-bottom: 36px;
   font-size: 24px;
@@ -393,7 +470,7 @@ main > .section:last-child {
 .icon-link:hover {
   color: var(--text-strong);
 }
-.hero-tagline {
+.about-tagline {
   margin-top: 48px;
   font-family: var(--font-mono);
   font-style: italic;
@@ -402,7 +479,7 @@ main > .section:last-child {
 }
 
 /* chamfered photo frame: nested clip-pathed layers, each 45° cut */
-.hero-photo {
+.about-photo {
   grid-column: 9 / 13;
   justify-self: end;
   width: clamp(320px, 26vw, 460px);
@@ -450,7 +527,7 @@ main > .section:last-child {
   object-fit: cover;
   object-position: 50% 60%;
 }
-.hero-photo-cap {
+.about-photo-cap {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -705,7 +782,7 @@ main > .section:last-child {
   overflow: visible;
 }
 .lightbox::backdrop {
-  background: rgba(7, 16, 12, 0.92);
+  background: rgba(var(--bg-rgb), 0.92);
 }
 .lb-inner {
   display: flex;
@@ -1060,6 +1137,345 @@ main > .section:last-child {
   text-underline-offset: 3px;
 }
 
+/* ---------- mist layer (see Mist.jsx) ---------- */
+
+.mist-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.mist-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* no-WebGL fallback: the settled haze as layered soft gradients */
+.mist-fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 45%, rgba(31, 143, 106, 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 35% 60%, rgba(43, 196, 151, 0.1), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 68% 38%, rgba(94, 242, 198, 0.08), transparent 70%);
+}
+main,
+.footbar {
+  position: relative;
+  z-index: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 2. hero / intro ---------- */
+
+.hero {
+  position: relative;
+  height: calc(100vh - var(--bar-h));
+  height: calc(100svh - var(--bar-h));
+  min-height: 600px;
+  padding: 0 var(--pad-x);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  scroll-margin-top: var(--bar-h);
+}
+.hero-center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.hero-logo {
+  display: block;
+  width: clamp(84px, 9vw, 180px);
+  height: auto;
+  margin-bottom: -6px;
+}
+.hero-name {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 8.6vw, 190px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.hn {
+  display: block;
+}
+.hn-top {
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 0 66%);
+}
+.hn-bot {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 62%, 100% 36%, 100% 100%, 0 100%);
+}
+.hero-sub {
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.1vw, 16px);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright); /* lighter gold so it reads over the mist */
+}
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.hero-open {
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.hero-intro {
+  max-width: 34em;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.5;
+  color: var(--text-2);
+  text-align: center;
+  text-wrap: balance;
+}
+.hero-actions {
+  justify-content: center;
+  margin-top: 6px;
+}
+.hero-actions .btn-primary {
+  background: rgba(var(--bg-rgb), 0.6);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hero-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--text-strong);
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-blade {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: var(--blade-len, 2600px);
+  height: 22px;
+  margin: -11px 0 0 calc(var(--blade-len, 2600px) / -2);
+  transform: rotate(var(--blade-angle, -28deg));
+  filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.9)) drop-shadow(0 0 60px rgba(var(--accent-rgb), 0.6));
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-blade-edge {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(230, 239, 234, 0), #ffffff 18%, #e6efea 82%, rgba(230, 239, 234, 0));
+  clip-path: polygon(0 50%, 8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%);
+  transform-origin: 0 50%;
+}
+
+/* Hold every intro animation on its first frame until the mist is ready. */
+html.intro-wait .hero *,
+html.intro-wait .hero *::before {
+  animation-play-state: paused !important;
+}
+
+/* The intro only plays until html gets .intro-done (end, skip, or repeat
+   visit). Every element's own style above is its final look. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.intro-done) .hero-blade {
+    animation: blade-fade var(--intro-bladeFade) ease-out var(--intro-bladeStart) both;
+  }
+  html:not(.intro-done) .hero-blade-edge {
+    animation: blade-cut var(--intro-bladeDraw) cubic-bezier(0.8, 0, 0.2, 1) var(--intro-bladeStart) both;
+  }
+  html:not(.intro-done) .hero-flash {
+    animation: flash var(--intro-flashDur) ease-out var(--intro-flashStart);
+  }
+  html:not(.intro-done) .hn-top {
+    animation: name-top var(--intro-nameDur) cubic-bezier(0.2, 1.3, 0.3, 1) var(--intro-nameStart) both;
+  }
+  html:not(.intro-done) .hn-bot {
+    animation: name-bot var(--intro-nameDur) cubic-bezier(0.2, 1.3, 0.3, 1) var(--intro-nameStart) both;
+  }
+  html:not(.intro-done) .hero-logo {
+    animation: logo-in 0.9s cubic-bezier(0.2, 1.2, 0.3, 1) calc(var(--intro-nameStart) + 0.15s) both;
+  }
+  html:not(.intro-done) .rise {
+    animation: rise 0.8s ease-out var(--intro-riseStart) both;
+  }
+  html:not(.intro-done) .rise-2 {
+    animation-delay: calc(var(--intro-riseStart) + 0.25s);
+  }
+  html:not(.intro-done) .rise-3 {
+    animation-delay: calc(var(--intro-riseStart) + 0.5s);
+  }
+  html:not(.intro-done) .rise-4 {
+    animation-delay: calc(var(--intro-riseStart) + 0.8s);
+  }
+}
+@keyframes blade-cut {
+  from { transform: scaleX(0); }
+}
+@keyframes blade-fade {
+  from { opacity: 1; }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: rotate(var(--blade-angle, -28deg)) scaleY(0.15); }
+}
+@keyframes flash {
+  from { opacity: 0.3; }
+  to { opacity: 0; }
+}
+@keyframes name-top {
+  from { opacity: 0; transform: translate(-120px, -60px) scale(0.7); }
+  35% { opacity: 1; }
+}
+@keyframes name-bot {
+  from { opacity: 0; transform: translate(120px, 60px) scale(0.7); }
+  35% { opacity: 1; }
+}
+@keyframes logo-in {
+  from { opacity: 0; transform: translateY(-24px) scale(0.6); }
+  60% { opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* ---------- Revenant Reign theme ---------- */
+
+.logo-reign {
+  display: none !important;
+}
+html[data-theme="reign"] .logo-mist {
+  display: none !important;
+}
+html[data-theme="reign"] .logo-reign {
+  display: block !important;
+}
+
+html[data-theme="reign"] {
+  --bg: #0b0709;
+  --surface: #140a0d;
+  --panel: #110a0c;
+  --slot: #1c0d12;
+  --phthalo: #3a0f1a; /* active tabs, rows, hovers */
+
+  --line: #3a1820;
+  --line-2: #5c2a35;
+  --frame: #4a3030;
+  --timeline: #6b4a4f;
+
+  --text: #ebdfe1;
+  --text-strong: #f3e9ea;
+  --text-2: #dccbce;
+  --text-3: #c8b4b8;
+  --text-4: #b09a9f;
+  --muted: #a38c91;
+  --muted-2: #957d83;
+
+  --accent: #ff2e4d;
+  --gold: #e0a04a;
+  --gold-bright: #f0bf78;
+  --accent-rgb: 255, 46, 77;
+  --wisp: #c41a3a;
+  --bg-rgb: 11, 7, 9;
+}
+html[data-theme="reign"] .mist-fallback {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 45%, rgba(122, 15, 34, 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 35% 60%, rgba(196, 26, 58, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 30% at 68% 38%, rgba(255, 46, 77, 0.08), transparent 70%);
+}
+
+/* the page overlay during a theme swap: drains dark, flashes at the burst */
+html.theme-swap body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  animation: theme-swap var(--swap-ms, 2200ms) ease-in-out both;
+}
+@keyframes theme-swap {
+  0% { background: rgba(0, 0, 0, 0); }
+  30% { background: rgba(0, 0, 0, 0.6); }
+  52% { background: rgba(0, 0, 0, 0.5); }
+  58% { background: color-mix(in srgb, var(--swap-flash) 30%, transparent); }
+  80% { background: rgba(0, 0, 0, 0.1); }
+  100% { background: rgba(0, 0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-swap body::after {
+    display: none;
+  }
+}
+
+/* ---------- heading wisps ---------- */
+
+.section-label {
+  position: relative;
+}
+.wisp {
+  position: absolute;
+  left: -90px;
+  top: -70px;
+  z-index: -1;
+  width: 520px;
+  max-width: 120vw;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--wisp);
+  filter: blur(50px);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wisp {
+      animation: wisp linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 60%;
+    }
+  }
+  .section-label.wisp-in .wisp {
+    animation: wisp 2.6s ease-out both;
+  }
+}
+@keyframes wisp {
+  0% { opacity: 0; transform: scale(0.5) translateX(-40px); }
+  50% { opacity: 0.32; transform: none; }
+  100% { opacity: 0; transform: scale(1.35) translateX(60px); }
+}
+
 /* ---------- motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1095,16 +1511,21 @@ main > .section:last-child {
     padding: 32px 32px;
   }
 }
+@media (max-width: 1100px) {
+  .topbar-right {
+    display: none; /* make room for the tabs and the toggle */
+  }
+  .theme-toggle {
+    margin-right: 0;
+  }
+}
 
 @media (max-width: 900px) {
   :root {
     --section-y: 56px;
   }
-  .hero {
-    padding-top: 64px;
-  }
-  .hero-text,
-  .hero-photo,
+  .about-text,
+  .about-photo,
   .proj-side,
   .exp-side,
   .timeline,
@@ -1112,11 +1533,11 @@ main > .section:last-child {
   .contact-term-col {
     grid-column: 1 / -1;
   }
-  .hero-photo {
+  .about-photo {
     justify-self: start;
     margin-top: 56px;
   }
-  .hero-tagline {
+  .about-tagline {
     margin-top: 36px;
   }
   .timeline {
@@ -1134,6 +1555,9 @@ main > .section:last-child {
   .topbar-right {
     display: none;
   }
+  .theme-toggle {
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1150,7 +1574,7 @@ main > .section:last-child {
   .tab {
     padding: 0 4px 0 10px;
   }
-  .hero-lede {
+  .about-lede {
     font-size: 20px;
   }
   .btn-row .btn {
